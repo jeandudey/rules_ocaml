@@ -1,3 +1,4 @@
+load("@rules_cc//cc/common:cc_common.bzl", "cc_common")
 load("@bazel_skylib//rules:common_settings.bzl", "BuildSettingInfo")
 
 load("@rules_cc//cc:find_cc_toolchain.bzl",

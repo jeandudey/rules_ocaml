@@ -1,3 +1,4 @@
+load("@rules_cc//cc/common:cc_info.bzl", "CcInfo")
 ####################################
 def _print_aspect_impl(target, ctx):
     print("TARGET: %s" % target)

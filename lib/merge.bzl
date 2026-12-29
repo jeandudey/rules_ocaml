@@ -1,3 +1,5 @@
+load("@rules_cc//cc/common:cc_info.bzl", "CcInfo")
+load("@rules_cc//cc/common:cc_shared_library_info.bzl", "CcSharedLibraryInfo")
 load("@rules_ocaml//build:providers.bzl",
      "OCamlCcInfo",
      "OCamlCodepsProvider",
