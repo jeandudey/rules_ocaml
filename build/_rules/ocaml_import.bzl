@@ -61,6 +61,10 @@ _import_transition = transition(
 ##################################################
 ######## RULE DECL:  OCAML_IMPORT  #########
 ##################################################
+def _archive(ctx):
+    return [ctx.file.archive] if ctx.file.archive else []
+
+################################
 def _ocaml_import_impl(ctx):
 
     """Import OCaml resources."""
@@ -241,14 +245,14 @@ def _ocaml_import_impl(ctx):
                          transitive = depsets.deps.sigs),
         cli_link_deps = depset(
             order=dsorder,
-            direct = [ctx.file.archive],
+            direct = _archive(ctx),
             transitive = depsets.deps.cli_link_deps),
         link_archives_deps = depset(
             order=dsorder,
-            direct = [ctx.file.archive],
+            direct = _archive(ctx),
             transitive = depsets.deps.link_archives_deps),
         archives = depset(order=dsorder,
-                          direct = [ctx.file.archive],
+                          direct = _archive(ctx),
                           transitive = depsets.deps.archives),
         ##FIXME: if no archive, then put ctx.files.astructs into structs
         structs = depset(order=dsorder,
@@ -311,7 +315,7 @@ def _ocaml_import_impl(ctx):
     providers.append(OCamlImportProvider(name = ctx.label.name))
 
     outputGroupInfo = OutputGroupInfo(
-        archive = depset(direct = [ctx.file.archive] if ctx.file.archive else [])
+        archive = depset(direct = _archive(ctx))
     )
     providers.append(outputGroupInfo)
 
