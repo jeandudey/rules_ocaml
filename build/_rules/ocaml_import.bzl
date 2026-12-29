@@ -86,7 +86,8 @@ def _ocaml_import_impl(ctx):
     # print("file hasattr sigs? %s" % hasattr(ctx.file, "sigs"))
     # print("files hasattr sigs? %s" % hasattr(ctx.files, "sigs"))
     if (len(ctx.files.sigs) < 1):
-        if not ctx.file.archive:
+        if not (ctx.file.archive or ctx.attr.deps or ctx.attr.cc_deps
+                or ctx.attr.ppx_codeps):
             if debug: print("Skipping dummy target: %s" % ctx.label)
             return [
                 OCamlImportProvider(),
