@@ -311,7 +311,7 @@ def _ocaml_import_impl(ctx):
     providers.append(OCamlImportProvider(name = ctx.label.name))
 
     outputGroupInfo = OutputGroupInfo(
-        archive = depset(direct = [ctx.file.archive])
+        archive = depset(direct = [ctx.file.archive] if ctx.file.archive else [])
     )
     providers.append(outputGroupInfo)
 
